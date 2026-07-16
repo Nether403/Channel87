@@ -1,0 +1,523 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sw-bg: var(--sw-bg);
+  --color-sw-surface: var(--sw-surface);
+  --color-sw-cyan: var(--sw-cyan);
+  --color-sw-magenta: var(--sw-magenta);
+  --color-sw-acid: var(--sw-acid);
+  --color-sw-purple: var(--sw-purple);
+  --color-sw-text: var(--sw-text);
+
+  --font-mono: "VT323", "Source Code Pro", ui-monospace, monospace;
+  --font-display: "Press Start 2P", "VT323", monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Synthwave palette */
+  --sw-bg: #000008;
+  --sw-surface: #0a0014;
+  --sw-cyan: #00ffff;
+  --sw-magenta: #ff00ff;
+  --sw-acid: #39ff14;
+  --sw-purple: #7b00ff;
+  --sw-text: #e0e0ff;
+
+  --background: var(--sw-bg);
+  --foreground: var(--sw-text);
+  --card: var(--sw-surface);
+  --card-foreground: var(--sw-text);
+  --primary: var(--sw-cyan);
+  --primary-foreground: #000008;
+  --secondary: var(--sw-magenta);
+  --secondary-foreground: #000008;
+  --muted: #12081f;
+  --muted-foreground: #9a8fbf;
+  --accent: var(--sw-purple);
+  --accent-foreground: #ffffff;
+  --destructive: #ff2a6d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 255, 255, 0.25);
+  --input: rgba(0, 255, 255, 0.25);
+  --ring: var(--sw-cyan);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background: var(--sw-bg);
+    color: var(--sw-text);
+    font-family: var(--font-mono);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* ---------- VHS / CRT effects ---------- */
+
+.sw-neon-cyan {
+  color: var(--sw-cyan);
+  text-shadow:
+    0 0 4px var(--sw-cyan),
+    0 0 12px rgba(0, 255, 255, 0.65),
+    -1px 0 0 rgba(255, 0, 128, 0.7),
+    1px 0 0 rgba(0, 200, 255, 0.7);
+}
+.sw-neon-magenta {
+  color: var(--sw-magenta);
+  text-shadow:
+    0 0 4px var(--sw-magenta),
+    0 0 12px rgba(255, 0, 255, 0.65),
+    -1px 0 0 rgba(0, 255, 255, 0.7),
+    1px 0 0 rgba(255, 0, 128, 0.7);
+}
+.sw-neon-acid {
+  color: var(--sw-acid);
+  text-shadow:
+    0 0 4px var(--sw-acid),
+    0 0 10px rgba(57, 255, 20, 0.55);
+}
+.sw-chroma {
+  text-shadow:
+    -1px 0 0 rgba(255, 0, 128, 0.85),
+    1px 0 0 rgba(0, 255, 255, 0.85);
+}
+
+/* Global scan lines */
+.sw-scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.35) 2px,
+    rgba(0, 0, 0, 0.35) 4px
+  );
+  mix-blend-mode: multiply;
+  z-index: 40;
+}
+
+/* Slow rolling scan bar */
+.sw-scan-roll::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  top: -120px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(0, 255, 255, 0.06) 45%,
+    rgba(255, 0, 255, 0.09) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: sw-scan-roll 6s linear infinite;
+  z-index: 41;
+}
+@keyframes sw-scan-roll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(120vh); }
+}
+
+/* Vignette */
+.sw-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.55) 85%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  z-index: 42;
+}
+
+/* Synthwave perspective grid */
+.sw-grid-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 600px;
+  z-index: 0;
+}
+.sw-grid-bg::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -40%;
+  height: 120%;
+  background-image:
+    linear-gradient(to right, rgba(255, 0, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: rotateX(60deg);
+  transform-origin: bottom center;
+  animation: sw-grid-scroll 6s linear infinite;
+  mask-image: linear-gradient(to top, black 0%, black 40%, transparent 100%);
+}
+@keyframes sw-grid-scroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 60px; }
+}
+
+/* Grain */
+.sw-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  z-index: 43;
+}
+
+/* Screen flicker */
+@keyframes sw-flicker {
+  0%, 100% { opacity: 1; }
+  8% { opacity: 0.97; }
+  9% { opacity: 1; }
+  40% { opacity: 0.985; }
+  41% { opacity: 1; }
+  72% { opacity: 0.95; }
+  73% { opacity: 1; }
+}
+.sw-flicker {
+  animation: sw-flicker 6s infinite;
+}
+
+/* CRT bezel + curvature */
+.sw-crt {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #0a0014 0%, #05000d 100%);
+  box-shadow:
+    inset 0 0 60px rgba(0, 255, 255, 0.08),
+    inset 0 0 140px rgba(123, 0, 255, 0.18),
+    0 0 40px rgba(0, 255, 255, 0.2),
+    0 0 120px rgba(123, 0, 255, 0.25);
+  transform: perspective(1400px) rotateX(1.2deg);
+}
+.sw-crt-inner {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    #0a0014 0%,
+    #05000d 70%,
+    #010004 100%
+  );
+}
+
+/* Blinking cursor */
+.sw-cursor::after {
+  content: "▮";
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--sw-acid);
+  animation: sw-blink 1s steps(1) infinite;
+}
+@keyframes sw-blink {
+  50% { opacity: 0; }
+}
+
+/* Signal bars */
+@keyframes sw-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.sw-bar {
+  transform-origin: bottom;
+  animation: sw-bar 1s ease-in-out infinite;
+}
+
+/* Neon scrollbar */
+.sw-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.sw-scroll::-webkit-scrollbar-track {
+  background: #05000d;
+  border-left: 1px solid rgba(0, 255, 255, 0.2);
+}
+.sw-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--sw-cyan), var(--sw-magenta));
+  box-shadow: 0 0 8px var(--sw-cyan);
+  border-radius: 4px;
+}
+
+/* Screen flash on transmit */
+@keyframes sw-flash {
+  0% { opacity: 0; }
+  10% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+.sw-flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  z-index: 100;
+  animation: sw-flash 300ms ease-out forwards;
+}
+
+/* Edge glow pulse */
+@keyframes sw-edge-pulse {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 0.6; }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+.sw-edge-pulse {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 5;
+  animation: sw-edge-pulse 4s ease-out forwards;
+}
+
+/* Boot static */
+@keyframes sw-boot-fade {
+  0% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+.sw-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  animation: sw-boot-fade 900ms ease-out forwards;
+}
+
+/* TitleBanner rolling flicker bar */
+@keyframes sw-tb-roll {
+  0%   { transform: translateY(-40%); opacity: 0.0; }
+  10%  { opacity: 0.4; }
+  50%  { opacity: 0.5; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(1200%); opacity: 0.0; }
+}
+.sw-tb-roll {
+  animation: sw-tb-roll 5.5s linear infinite;
+  top: 0;
+}
+
+/* TitleBanner VHS flicker */
+@keyframes sw-tb-flicker {
+  0%, 100% { opacity: 0.02; }
+  8%       { opacity: 0.10; }
+  9%       { opacity: 0.02; }
+  33%      { opacity: 0.06; }
+  47%      { opacity: 0.02; }
+  71%      { opacity: 0.14; }
+  72%      { opacity: 0.03; }
+  85%      { opacity: 0.08; }
+}
+.sw-tb-flicker {
+  animation: sw-tb-flicker 3.7s steps(24, end) infinite;
+}
+
+/* When a chat transmission fires, briefly overdrive banner overlays. */
+.sw-tb-pulse .sw-tb-roll {
+  animation-duration: 0.9s;
+  opacity: 1;
+}
+.sw-tb-pulse .sw-tb-flicker {
+  animation-duration: 0.35s;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+.sw-tb-pulse {
+  animation: sw-tb-jolt 0.5s steps(6, end);
+}
+@keyframes sw-tb-jolt {
+  0%   { transform: translate(0, 0); filter: none; }
+  20%  { transform: translate(-2px, 1px); filter: hue-rotate(15deg) brightness(1.15); }
+  45%  { transform: translate(3px, -1px); filter: hue-rotate(-10deg) brightness(1.05); }
+  70%  { transform: translate(-1px, 0);   filter: hue-rotate(6deg)  brightness(1.1);  }
+  100% { transform: translate(0, 0);      filter: none; }
+}
+
+/* ===== Header dynamic VHS glow + scanlines (per-message reactive) ===== */
+.sw-hdr {
+  --sw-hdr-pulse: 0;
+  --sw-scan-space: 4px;
+  --sw-scan-thick: 1.5px;
+  --sw-scan-tilt: 0deg;
+  --sw-scan-shift: 0px;
+  --sw-scan-hue-a: rgba(0, 255, 255, 0.08);
+  --sw-scan-hue-b: rgba(255, 255, 255, 0.03);
+}
+
+/* Base ambient glow ring — intensity smoothly driven by --sw-hdr-pulse */
+.sw-hdr-glow {
+  background:
+    radial-gradient(120% 60% at 50% 0%,
+      rgba(255, 0, 200, calc(0.10 + var(--sw-hdr-pulse) * 0.55)),
+      transparent 60%),
+    radial-gradient(120% 80% at 50% 100%,
+      rgba(0, 220, 255, calc(0.10 + var(--sw-hdr-pulse) * 0.55)),
+      transparent 60%);
+  opacity: calc(0.55 + var(--sw-hdr-pulse) * 0.45);
+  filter:
+    blur(calc(var(--sw-hdr-pulse) * 2px))
+    saturate(calc(1 + var(--sw-hdr-pulse) * 0.9))
+    hue-rotate(calc(var(--sw-hdr-pulse) * 18deg));
+}
+
+/* Rolling VHS bar — slow ambient drift */
+@keyframes sw-hdr-roll {
+  0%   { transform: translateY(-120%); }
+  100% { transform: translateY(1200%); }
+}
+.sw-hdr-roll {
+  animation: sw-hdr-roll 6.5s linear infinite;
+}
+
+/* Per-message scanline layer — pattern varies via CSS vars set from JS */
+.sw-hdr-scan::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent var(--sw-scan-space),
+    var(--sw-scan-hue-a) var(--sw-scan-space),
+    var(--sw-scan-hue-a) calc(var(--sw-scan-space) + var(--sw-scan-thick)),
+    var(--sw-scan-hue-b) calc(var(--sw-scan-space) + var(--sw-scan-thick)),
+    var(--sw-scan-hue-b) calc(var(--sw-scan-space) + var(--sw-scan-thick) + 1px)
+  );
+  transform:
+    translateX(calc(var(--sw-scan-shift) * var(--sw-hdr-pulse, 0)))
+    rotate(var(--sw-scan-tilt));
+  mix-blend-mode: screen;
+  z-index: 41;
+  opacity: calc(0.4 + var(--sw-hdr-pulse) * 0.55);
+  transition: opacity 120ms linear;
+}
+
+/* JOLT — chromatic shudder on the whole header */
+@keyframes sw-hdr-jolt {
+  0%   { transform: translate(0,0);      filter: none; }
+  15%  { transform: translate(-3px,1px); filter: hue-rotate(20deg) saturate(1.4) brightness(1.2); }
+  35%  { transform: translate(4px,-1px); filter: hue-rotate(-15deg) saturate(1.3) brightness(1.15); }
+  60%  { transform: translate(-2px,0);   filter: hue-rotate(8deg) brightness(1.1); }
+  100% { transform: translate(0,0);      filter: none; }
+}
+.sw-hdr-jolt {
+  animation: sw-hdr-jolt 0.55s steps(8, end);
+}
+
+/* Scanline JOLT — quick tear on top of the new per-message pattern */
+@keyframes sw-hdr-scan-jolt {
+  0%   { filter: none; }
+  20%  { filter: blur(0.6px) contrast(1.4) brightness(1.3); }
+  55%  { filter: blur(0.3px) contrast(1.2) brightness(1.1); }
+  100% { filter: none; }
+}
+.sw-hdr-scan-jolt {
+  animation: sw-hdr-scan-jolt 0.5s ease-out;
+}
+
+/* Afterimage trail — renders the previous transmission's scanline pattern
+   and fades to fully transparent, then clears. Uses its own frozen pulse
+   so the ghost decays independently of the live layer. */
+.sw-hdr-scan-after {
+  --sw-after-pulse: 0;
+  --sw-scan-space: 4px;
+  --sw-scan-thick: 1.5px;
+  --sw-scan-tilt: 0deg;
+  --sw-scan-shift: 0px;
+  --sw-scan-hue-a: rgba(0, 255, 255, 0.08);
+  --sw-scan-hue-b: rgba(255, 255, 255, 0.03);
+  opacity: 0;
+  z-index: 42;
+  mix-blend-mode: screen;
+  overflow: hidden;
+}
+.sw-hdr-scan-after::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent var(--sw-scan-space),
+    var(--sw-scan-hue-a) var(--sw-scan-space),
+    var(--sw-scan-hue-a) calc(var(--sw-scan-space) + var(--sw-scan-thick)),
+    var(--sw-scan-hue-b) calc(var(--sw-scan-space) + var(--sw-scan-thick)),
+    var(--sw-scan-hue-b) calc(var(--sw-scan-space) + var(--sw-scan-thick) + 1px)
+  );
+  transform:
+    translateX(calc(var(--sw-scan-shift) * -0.6))
+    rotate(calc(var(--sw-scan-tilt) * -1));
+  filter: blur(0.4px);
+}
+@keyframes sw-hdr-after-fade {
+  0% {
+    opacity: calc(0.35 + var(--sw-after-pulse) * 0.5);
+    transform: translateY(0) scaleY(1);
+    filter: blur(0.2px) saturate(1.2);
+  }
+  40% {
+    opacity: calc(0.2 + var(--sw-after-pulse) * 0.25);
+    transform: translateY(1px) scaleY(1.01);
+    filter: blur(0.8px) saturate(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(3px) scaleY(1.03);
+    filter: blur(2px) saturate(0.8);
+  }
+}
+.sw-hdr-after-fade {
+  animation: sw-hdr-after-fade 850ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+
+

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="VHS Oracle sigil placeholder">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1a0033"/>
+      <stop offset="100%" stop-color="#05000d"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scan" width="1" height="3" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#000" fill-opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g transform="translate(200,200)">
+    <g fill="none" stroke="#00d4ff" stroke-width="1.4" opacity="0.7" filter="url(#glow)">
+      <circle r="150"/>
+      <circle r="120"/>
+    </g>
+    <g fill="none" stroke="#ff2bd6" stroke-width="2" filter="url(#glow)">
+      <circle r="135"/>
+      <polygon points="0,-120 36,100 -114,-39 114,-39 -36,100"/>
+    </g>
+    <g fill="none" stroke="#39ff88" stroke-width="1.2" filter="url(#glow)">
+      <circle r="55"/>
+    </g>
+    <text y="6" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="40" fill="#39ff88" filter="url(#glow)">87</text>
+  </g>
+  <text x="200" y="370" text-anchor="middle" font-family="Courier New, monospace" font-size="14" fill="#ff2bd6" opacity="0.8" filter="url(#glow)">VHS·ORACLE · CH·87</text>
+  <rect width="400" height="400" fill="url(#scan)"/>
+</svg>

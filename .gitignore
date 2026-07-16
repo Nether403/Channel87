@@ -1,0 +1,56 @@
+# === Secrets — never commit ===
+# Real credentials live in .env files (Neon DATABASE_URL, GEMINI_API_KEY, etc.).
+# Cover every nesting level so the monorepo root can't stage a nested secret.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Cloudflare / Wrangler local secrets (Synthwave Signal)
+**/.dev.vars
+**/.wrangler/
+
+# === Dependencies ===
+node_modules/
+**/node_modules/
+
+# === Build output ===
+dist/
+dist-ssr/
+**/dist/
+**/dist-ssr/
+.output/
+**/.output/
+.vinxi/
+**/.vinxi/
+.nitro/
+**/.nitro/
+.tanstack/
+**/.tanstack/
+.vercel/
+**/.vercel/
+
+# === Logs ===
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# === Local / misc ===
+*.local
+
+# === Editor / OS ===
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
